@@ -1,44 +1,224 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff1f6"><title>커플 밸런스 게임</title>
 <style>
+@font-face{font-family:"ParkDahyun";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Galmuri11";src:url("https://cdn.jsdelivr.net/gh/fonts-archive/Galmuri11/Galmuri11-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;color:#502939;background:radial-gradient(#edb3c455 1px,transparent 1.3px) 0 0/19px 19px,#ffe4ef;font:15px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;display:grid;place-items:center;min-height:100vh;min-height:100svh;overflow-x:hidden}main{width:min(100vw,430px);background:linear-gradient(#fff7fa,#ffedf4);padding:24px 21px max(16px,env(safe-area-inset-bottom));text-align:center;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:100svh;letter-spacing:-.04em}
 @media(min-width:500px){main{min-height:0;border:2px solid white;border-radius:36px;box-shadow:0 20px 65px #a2426620;margin:18px 0;padding:30px 26px}}
 h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:-.065em}header p{margin-top:7px;font-size:13px;color:#845467}header i{display:inline-block;font: bold 29px Georgia;color:#ec5489;transform:rotate(-14deg);margin-right:6px;text-shadow:2px 2px #ffc2d9}
 .row{display:flex;align-items:center;gap:10px}small{font:bold 13px Arial;color:#a43960;letter-spacing:.02em}.bar{flex:1;background:#f6d9e5;border-radius:10px;height:6px;overflow:hidden}#fill{height:100%;background:#ec6796;transition:width .2s}
-#deck{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}#card{background:#fff;border-radius:28px;padding:23px 14px 15px;box-shadow:0 5px 0 #f9cade,0 12px 22px #ae456517;transition:transform .22s,opacity .2s;position:relative}.dragging{transition:none!important}h2{font-size:clamp(19px,5.4vw,23px);word-break:keep-all;line-height:1.4;letter-spacing:-.06em;margin-bottom:18px}.pair{display:grid;position:relative;gap:8px}.choice{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;background:#ffedf1;border-radius:19px;min-height:clamp(110px,17svh,148px);padding:19px 8px;font-weight:750;font-size:clamp(18px,5vw,22px);word-break:keep-all;text-wrap:balance;line-height:1.35}.choice:last-child{background:#ffdaeb}.choice b{border-radius:50%;background:white;color:#b23465;font:bold 15px/29px Arial;width:29px}.pair i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);background:#cc386f;color:white;border-radius:50%;font:italic bold 15px/38px Georgia;width:46px;border:4px solid white}button{font:inherit;letter-spacing:-.04em;cursor:pointer;background:none;color:#81445c;border:0;min-height:44px;touch-action:manipulation;font-weight:650}button:disabled{opacity:.35;cursor:default}button:active:enabled{transform:scale(.97)}#votes{margin-top:6px}#votes button{flex:1;border-radius:16px;min-height:52px;background:white;color:#983455;border:1px solid #ebb1c6}#votes button:first-child,#again{background:#c4386a;color:white;border:1px solid #c4386a;border-radius:16px}#votes button[aria-pressed=true]{outline:2px solid #933254;outline-offset:2px}footer{justify-content:space-between;font-size:13px}#summary{padding:45px 8px}#summary strong{display:block;color:#c4386a;font-size:38px;margin:18px 0}#again{padding:0 26px;margin-top:22px}[hidden]{display:none!important}
+#deck{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}#card{background:#fff;border-radius:28px;padding:23px 14px 15px;box-shadow:0 5px 0 #f9cade,0 12px 22px #ae456517;transition:transform .22s,opacity .2s;position:relative}.dragging{transition:none!important}h2{font-size:clamp(19px,5.4vw,23px);word-break:keep-all;line-height:1.4;letter-spacing:-.06em;margin-bottom:18px}.pair{display:grid;position:relative;gap:8px}.choice{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;background:#ffedf1;border-radius:19px;min-height:clamp(110px,17svh,148px);padding:19px 8px;font-weight:750;font-size:clamp(18px,5vw,22px);word-break:keep-all;text-wrap:balance;line-height:1.35}.choice:last-child{background:#ffdaeb}.choice b{border-radius:50%;background:white;color:#b23465;font:bold 15px/29px Arial;width:29px}.pair i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);background:#cc386f;color:white;border-radius:50%;font:italic bold 15px/38px Georgia;width:46px;border:4px solid white}button{font:inherit;letter-spacing:-.04em;cursor:pointer;background:none;color:#81445c;border:0;min-height:44px;touch-action:manipulation;font-weight:650}button:disabled{opacity:.35;cursor:default}button:active:enabled{transform:scale(.97)}#votes{margin-top:6px}#votes button{flex:1;border-radius:16px;min-height:52px;background:white;color:#983455;border:1px solid #ebb1c6}#votes #yes,#again{background:#c4386a;color:white;border:1px solid #c4386a;border-radius:16px}#votes button[aria-pressed=true]{outline:2px solid #933254;outline-offset:2px}footer{justify-content:space-between;font-size:13px}#summary{padding:45px 8px}#summary strong{display:block;color:#c4386a;font-size:38px;margin:18px 0}#again{padding:0 26px;margin-top:22px}[hidden]{display:none!important}
 @media(max-height:720px){main{gap:10px;padding:14px 16px}#card{padding:15px 10px 10px}h2{margin-bottom:12px}.choice{min-height:102px;padding:16px 6px;gap:5px;font-size:18px}#votes button{min-height:46px}h1{font-size:23px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Pink diary */
+body{background-color:#fce5ee;background-image:linear-gradient(#fff5 1px,transparent 1px),linear-gradient(90deg,#fff5 1px,transparent 1px);background-size:24px 24px;color:#61364a}
+main{background:linear-gradient(145deg,#fff9fc,#ffeaf2);position:relative;gap:19px;padding-top:28px;padding-bottom:25px}
+header{position:relative;padding-top:4px}
+header:before{content:"✧";position:absolute;left:9%;top:8px;color:#d883a4;font-size:23px;transform:rotate(-15deg)}
+header:after{content:"♡";position:absolute;right:7%;top:35px;color:#d15e8b;font-size:30px;transform:rotate(15deg)}
+h1,h2,.choice,button,#verdict,#total{font-family:"ParkDahyun","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+h1{font-size:35px;letter-spacing:-.06em;line-height:1.1;font-weight:700;color:#a73d66}
+header p{font-size:12px;margin-top:12px}
+header i{font-size:28px;color:#e87ca3}
+#deck{padding:9px 3px 6px;overflow:visible}
+#card{border:1px solid #ecc6d6;border-radius:20px;background:repeating-linear-gradient(white 0,white 27px,#fff3f8 27px,#fff3f8 28px);box-shadow:3px 6px 0 #f1d2de,0 10px 24px #a2556d12;padding:30px 18px 21px}
+#card:before{content:"";position:absolute;top:-9px;left:calc(50% - 37px);width:74px;height:21px;transform:rotate(-4deg);background:repeating-linear-gradient(90deg,#f3aec785 0,#f3aec785 6px,#f7cadea0 6px,#f7cadea0 12px);border-left:2px dotted #fff8;border-right:2px dotted #fff8}
+h2{font-size:28px;line-height:1.15;letter-spacing:-.04em;margin-bottom:24px}
+.pair{gap:16px;padding:2px 1px}
+.choice{border:2px solid #f0b9ce;border-radius:17px;box-shadow:2px 4px 0 #f8d9e5;transform:rotate(-1.5deg);background:#fff0f5;font-size:26px;line-height:1.1;min-height:137px;padding:16px 13px;gap:7px;position:relative;font-weight:700}
+.choice:last-child{transform:rotate(1.5deg);background:#ffdeec;border-color:#eda4c1}
+.choice:after{content:"♡";position:absolute;right:10px;bottom:5px;font:24px Georgia;color:#dc93af;opacity:.7}
+.choice b{font:700 19px/29px "ParkDahyun",sans-serif;width:31px;height:31px;border:1px solid #ecc2d2;color:#b24b73;background:#fffafd;box-shadow:1px 2px 0 #ebbad0}
+.pair i{background:#fff9fc;color:#bf5d85;box-shadow:0 2px 6px #a1507020;border:2px solid #f2c4d7;font:700 20px/36px "ParkDahyun",sans-serif;width:40px;height:40px;z-index:1;transform:translate(-50%,-50%) rotate(-9deg)}
+#votes #yes{font-size:28px;min-height:58px;border-radius:18px;border:2px solid #b44c75;background:linear-gradient(#df81a6,#d76a96);box-shadow:0 5px 0 #ac496e,0 9px 16px #c86b8b25;text-shadow:0 1px #a3446870}
+#votes button:active{transform:translateY(3px);box-shadow:0 2px 0 #ac496e}
+footer{margin-top:4px}footer button{font-size:22px;min-width:70px}
+small{font-size:11px;color:#a35d7b}.bar{height:5px}#fill{background:#d678a0}
+#summary{padding:35px 4px}#summary:before{content:"🎀";font-size:48px;display:block;margin-bottom:22px}
+#summary strong{font-size:48px;line-height:1.15;color:#c15881}
+#verdict{font-size:29px!important;color:#a34269}
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.hearts span{position:absolute;top:-50px;color:#d76b9b;font-size:24px;animation:heartfall 2.8s ease-in forwards}
+@keyframes heartfall{to{transform:translate(30px,110vh) rotate(290deg);opacity:0}}
+@media(min-width:500px){main{border:3px solid #fff9;border-radius:34px;box-shadow:0 15px 60px #b0647d22}}
+@media(max-width:359px){h1{font-size:31px}.choice{font-size:23px}#card{padding-left:12px;padding-right:12px}h2{font-size:25px}}
+@media(max-height:730px){main{gap:12px;padding-top:17px;padding-bottom:13px}h1{font-size:31px}header p{margin-top:8px}#card{padding:24px 14px 15px}h2{font-size:25px;margin-bottom:17px}.choice{font-size:24px;min-height:110px;padding:12px 13px;gap:4px}#votes #yes{min-height:50px;font-size:26px}footer{margin-top:0}}
+@media(prefers-reduced-motion:reduce){.hearts{display:none}}
+
+#votes{flex-direction:column;gap:4px;margin-top:0}
+#votes #yes{width:100%;flex:auto}
+.vote-tip{font-family:"ParkDahyun","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#a64b73;font-size:21px;font-weight:700;line-height:1.05;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:0 8px 3px}
+.vote-tip p{transform:rotate(-3deg)}
+.vote-tip svg{flex-shrink:0;transform:rotate(-5deg);align-self:flex-end}
+@media(max-height:730px){.vote-tip{font-size:19px;line-height:1}.vote-tip svg{height:28px}}
+
+/* Cherry-pink sticker game */
+body{color:#542c42;background-color:#f8d9e6;background-size:22px 22px;background-image:linear-gradient(#fff8 1px,transparent 1px),linear-gradient(90deg,#fff8 1px,transparent 1px)}
+main{background:linear-gradient(140deg,#fff4f8,#ffe1ed);border-color:#fff7;gap:17px}
+header{padding-top:15px}
+h1{font-family:"Galmuri11",monospace;font-size:25px;font-weight:400;letter-spacing:-1px;color:#ad234e;text-shadow:2px 2px #fff;line-height:1.45}
+header i{font-size:24px;color:#c42e55;text-shadow:2px 2px #fff}
+header:before{content:"★";left:4%;top:-5px;font-size:27px;color:#ce355d;text-shadow:2px 2px white;transform:rotate(-16deg)}
+header:after{content:"✦";right:4%;top:6px;font-size:35px;color:#b3adce;text-shadow:2px 2px #fff;transform:rotate(14deg)}
+header p{font-family:"ParkDahyun",sans-serif;font-size:20px;color:#87516b;margin-top:8px}
+#card{border:2px solid #a54c70;border-radius:12px;box-shadow:5px 6px 0 #e3a4c1;background:repeating-linear-gradient(#fffcfd 0,#fffcfd 27px,#f9e9f0 27px,#f9e9f0 28px);padding:29px 16px 22px}
+#card:before{background:repeating-linear-gradient(90deg,#e6a8c8bc 0,#e6a8c8bc 7px,#f9d8e5cc 7px,#f9d8e5cc 14px);border:1px dashed #b46a8c;top:-12px;height:24px;width:84px;left:calc(50% - 42px)}
+h2{font-family:"ParkDahyun",sans-serif;font-size:29px;font-weight:400;line-height:1.18;letter-spacing:0}
+.choice{font-family:"ParkDahyun",sans-serif;font-size:28px;font-weight:400;letter-spacing:0;border:2px solid #bd6589;border-radius:13px;box-shadow:3px 4px 0 #e8aec7;background:#fff0f6;min-height:145px;line-height:1.12;padding:16px 14px}
+.choice:last-child{background:#ffcddd;border-color:#bd6589}
+.choice:after{content:"✧";font-size:30px;color:#bd436d;right:7px;bottom:1px}
+.choice b{font-family:"Galmuri11",monospace;font-size:14px;line-height:27px;border-radius:6px;border:1px solid #b65e80;box-shadow:2px 2px 0 #edbad0;color:#ad234e}
+.pair i{font-family:"Galmuri11",monospace;font-size:13px;line-height:34px;background:#b92d58;color:#fff;border:2px solid white;box-shadow:2px 2px 0 #b16a88}
+#votes #yes{font-family:"Galmuri11",monospace;font-size:19px;font-weight:400;min-height:56px;border-radius:10px;background:#c93a66;border:2px solid #94264b;box-shadow:4px 5px 0 #e8a7bf;text-shadow:none}
+#votes #yes:active{box-shadow:1px 2px 0 #e8a7bf}
+.vote-tip{font-family:"ParkDahyun",sans-serif;font-weight:400;font-size:22px;color:#a53763}
+footer button{font-family:"Galmuri11",monospace;font-size:13px;font-weight:400}
+#score,#count{font-family:"Galmuri11",monospace;font-weight:400;font-size:10px}
+#fill{background:#ca3f6a}.bar{background:#f0bfd2}
+#total{font-family:"Galmuri11",monospace!important;font-size:30px!important;line-height:1.5!important;font-weight:400!important}
+#summary:before{content:"★ ♥ ★";font-family:"Galmuri11",monospace;font-size:30px;color:#c83865;letter-spacing:7px;text-shadow:2px 2px #ffcee0}
+#verdict{font-family:"ParkDahyun",sans-serif;font-size:30px!important;font-weight:400!important}
+@media(max-width:359px){h1{font-size:22px}.choice{font-size:25px}h2{font-size:26px}header:before{left:1%}header:after{right:1%}}
+@media(max-height:730px){main{gap:12px;padding-top:14px}header{padding-top:8px}h1{font-size:23px}header p{font-size:18px}.choice{min-height:117px;font-size:26px;padding:12px}h2{font-size:27px}#votes #yes{min-height:49px;font-size:18px}.vote-tip{font-size:20px}}
+
+#summary:before{display:none}
+.bear-couple{display:flex;align-items:center;justify-content:center;gap:10px;height:133px;margin:0 auto 22px;position:relative}
+.bear{position:relative;width:99px;height:86px;background:#f7dfc6;border:2px solid #956477;border-radius:45% 45% 42% 42%;transform:rotate(-9deg);box-shadow:3px 4px 0 #e7b0c133}
+.bear:before,.bear:after{content:"";position:absolute;top:-18px;width:29px;height:30px;border:2px solid #956477;border-radius:50%;background:#f7dfc6;z-index:-1}
+.bear:before{left:3px}.bear:after{right:3px}
+.bear i:before,.bear i:after{content:"";position:absolute;top:34px;width:6px;height:8px;border-radius:50%;background:#684358}
+.bear i:before{left:26px}.bear i:after{right:26px}
+.bear b:before,.bear b:after{content:"";position:absolute;top:47px;width:19px;height:9px;border-radius:50%;background:#ef9db3;opacity:.7}
+.bear b:before{left:9px}.bear b:after{right:9px}
+.bear span{position:absolute;top:40px;left:0;right:0;text-align:center;font:25px Georgia;color:#684358}
+.bear.pink{background:#ffd7e6;transform:rotate(9deg)}
+.bear.pink:before,.bear.pink:after{background:#ffd7e6}
+.bear-heart{color:#d3376c;font:35px Georgia;text-shadow:2px 3px #f4b4d0;align-self:flex-start;margin-top:8px;transform:rotate(-8deg)}
+#summary h2{font-size:27px}
+@media(max-width:359px){.bear{width:85px;height:79px}.bear-couple{gap:7px}.bear-heart{font-size:29px}}
 </style>
-<main><header><h1><i>♥</i> 커플 밸런스 게임</h1><p id="guide">하나, 둘, 셋! 동시에 A 또는 B를 말해봐.</p></header>
+<div class="hearts" id="hearts" aria-hidden="true"></div><main><header><h1><i>♥</i> 커플 밸런스 게임</h1><p id="guide">하나, 둘, 셋! 동시에 A 또는 B를 말해봐.</p></header>
 <div class="row"><small id="count"></small><div class="bar"><div id="fill"></div></div><small id="score"></small></div>
-<section id="deck"><article id="card" aria-live="polite"><div id="play"><h2 id="question"></h2><div class="pair"><div class="choice"><b>A</b><span id="a"></span></div><i>VS</i><div class="choice"><b>B</b><span id="b"></span></div></div></div><div id="summary" hidden><h2>우리의 취향은 얼마나 통했을까?</h2><strong id="total"></strong><p id="detail"></p><p id="verdict" style="font-size:23px;font-weight:750;margin-top:24px;line-height:1.5"></p><p style="font-size:12px;margin-top:18px;color:#845467">재미로 보는 우리 둘의 취향 지수 🩷</p></div></article></section>
-<div class="row" id="votes"><button id="yes">취향 일치</button></div>
+<section id="deck"><article id="card" aria-live="polite"><div id="play"><h2 id="question"></h2><div class="pair"><div class="choice"><b>A</b><span id="a"></span></div><i>VS</i><div class="choice"><b>B</b><span id="b"></span></div></div></div><div id="summary" hidden><div class="bear-couple" role="img" aria-label="하트를 사이에 둔 귀여운 곰돌이 커플"><div class="bear"><i></i><b></b><span>ᴥ</span></div><div class="bear-heart" aria-hidden="true">♥</div><div class="bear pink"><i></i><b></b><span>ᴥ</span></div></div><h2>우리의 취향은 얼마나 통했을까?</h2><strong id="total"></strong><p id="verdict" style="font-size:23px;font-weight:750;margin-top:24px;line-height:1.5"></p></div></article></section>
+<div class="row" id="votes"><div class="vote-tip" id="voteTip"><p>같은 보기를 골랐다면<br>취향 일치를 눌러줘!</p><svg width="31" height="34" viewBox="0 0 31 34" fill="none" aria-hidden="true"><path d="M7 3 C27 4 26 18 16 28 M9 20 L16 29 L24 22" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><button aria-describedby="voteTip" id="yes">취향 일치</button></div>
 <footer class="row"><button id="prev">‹ 이전</button><button id="next">다음 ›</button></footer></main>
 <script>
 const cards=[
-["이번 주말, 우리 뭐 할까?","이불 속에서 배달 맛집 정복하기","첫차 타고 바다 보러 가기"],
-["딱 한 번 시간을 돌린다면?","처음 손잡던 순간","둘이 제일 많이 웃었던 날"],
-["상대가 내 사진을 찍어준다면?","한 시간 걸려도 인생샷 한 장","하루 종일 자연스러운 사진 100장"],
-["일주일 동안 연락할 방법은?","하루 한 번 자기 전 한 시간 통화","틈날 때마다 카톡만 하기"],
-["기념일에 더 설레는 건?","몰래 준비한 깜짝 데이트","내가 흘려 말한 걸 기억한 선물"],
-["둘이 여행을 떠난다면?","1년에 한 번 해외에서 일주일","매달 한 번 국내에서 1박 2일"],
-["애인이 내 말투를 따라 한다면?","내 애교를 친구들 앞에서 재현하기","내 유행어를 매일 100번 쓰기"],
-["평생 하나만 맞는다면?","먹고 싶은 메뉴가 늘 똑같기","가고 싶은 여행지가 늘 똑같기"],
-["놀이공원에서 딱 하나만 한다면?","손 꼭 잡고 롤러코스터 타기","관람차에서 둘이 노을 보기"],
-["우리의 커플 아이템은?","매일 끼는 심플한 커플링","둘만 아는 문구가 새겨진 팔찌"],
-["내가 힘든 날 더 좋은 위로는?","말없이 꼭 안아주기","밤새 내 편에서 같이 화내주기"],
-["연애 초로 돌아가 바꾼다면?","내가 먼저 멋지게 고백하기","상대의 고백을 일주일 더 기다리기"],
-["애인이 요리를 해준다면?","설거지가 산더미인 완벽한 한 상","뒷정리까지 끝난 조금 짠 볶음밥"],
-["둘만의 사진첩에서 하나를 고르면?","내가 잘 나오고 상대는 눈 감은 사진","상대는 잘 나오고 나는 눈 감은 사진"],
-["서운한 일이 생겼을 때는?","그 자리에서 바로 얘기하기","각자 생각을 정리하고 다음 날 만나기"],
-["상대의 속마음을 알 수 있다면?","처음 나를 봤을 때 했던 생각","요즘 나를 보며 가장 자주 하는 생각"],
-["딱 하루 서로 바꿔 본다면?","상대의 몸으로 하루 보내기","상대의 반려동물이 되어 사랑받기"],
-["다음 데이트에 10만 원이 생기면?","둘이 근사한 저녁 한 끼","오락실부터 야식까지 온종일 놀기"],
-["우리의 10년 뒤를 미리 본다면?","평범한 일요일 아침 10분","기념일 여행 영상 1분"],
-["오늘 딱 하나만 남길 수 있다면?","서로에게 쓴 손편지 한 통","둘이 웃는 목소리가 담긴 영상"]
+ [
+  "데이트는 얼마나 자주 할까?",
+  "하루 종일 붙어 있는 주 1회 데이트",
+  "한 시간씩 매일 만나기"
+ ],
+ [
+  "맛집을 고른다면?",
+  "맛은 최고지만 웨이팅 2시간",
+  "바로 들어가는 무난한 맛집"
+ ],
+ [
+  "내 고민을 털어놓았을 때",
+  "현실적인 해결책 주기",
+  "일단 무조건 내 편 들어주기"
+ ],
+ [
+  "뭐가 더 부끄러울까?",
+  "애교 부리는 영상 가족에게 공개",
+  "처음 고백한 메시지 친구들에게 공개"
+ ],
+ [
+  "여행에서 돈을 더 쓴다면?",
+  "숙소에 돈 쓰기",
+  "음식과 체험에 돈 쓰기"
+ ],
+ [
+  "애인이 이성 친구를 만난다면?",
+  "10년 지기 이성 친구와 단둘이 저녁 먹기",
+  "처음 보는 이성이 섞인 모임에서 새벽까지 놀기"
+ ],
+ [
+  "데이트 비용과 선택권",
+  "비용은 전부 내주지만 장소와 메뉴도 전부 정함",
+  "비용은 정확히 반반이지만 장소와 메뉴는 내게 맞춰줌"
+ ],
+ [
+  "어떤 애인이 더 좋을까?",
+  "내가 좋아하는 건 잘 기억하지만 싫다는 건 자꾸 까먹음",
+  "내가 싫어하는 건 절대 안 하지만 좋아하는 건 잘 모름"
+ ],
+ [
+  "평생 하나만 완벽하게 맞는다면?",
+  "여행 취향이 완벽하게 맞기",
+  "음식 취향이 완벽하게 맞기"
+ ],
+ [
+  "우리의 취향과 생활 패턴",
+  "취향은 완벽하게 같은데 생활 패턴은 정반대",
+  "생활 패턴은 완벽하게 같은데 취향은 정반대"
+ ],
+ [
+  "일주일 동안 연락할 방법은?",
+  "하루 한 번 자기 전 한 시간 통화",
+  "틈날 때마다 카톡만 하기"
+ ],
+ [
+  "상대가 내 사진을 찍어준다면?",
+  "한 시간 걸려도 인생샷 한 장",
+  "하루 종일 자연스러운 사진 100장"
+ ],
+ [
+  "기념일에 더 설레는 건?",
+  "몰래 준비한 깜짝 데이트",
+  "내가 흘려 말한 걸 기억한 선물"
+ ],
+ [
+  "내가 힘든 날 더 좋은 위로는?",
+  "말없이 꼭 안아주기",
+  "밤새 내 편에서 같이 화내주기"
+ ],
+ [
+  "딱 하루 서로 바꿔 본다면?",
+  "상대의 몸으로 하루 보내기",
+  "상대의 반려동물이 되어 사랑받기"
+ ],
+ [
+  "내 이성 친구와 애인이 한 달간 연락하며 나를 위한 이벤트를 준비했다면?",
+  "이해할 수 있다",
+  "이해 못 한다"
+ ],
+ [
+  "애인 폰에 남아 있다면 더 화나는 건?",
+  "전 애인 사진",
+  "전 애인 연락처"
+ ],
+ [
+  "더 화나는 이별은?",
+  "잠수 이별",
+  "환승 이별"
+ ],
+ [
+  "둘 중 어떤 애인이 더 좋을까?",
+  "아픈데 나한테 절대 말 안 하는 애인",
+  "하나도 안 아파 보이는데 아프다고 찡찡대는 애인"
+ ],
+ [
+  "둘 중 하나를 공유한다면?",
+  "위치 공유 상시 켜두기",
+  "휴대폰 비밀번호 공유"
+ ]
 ];
 const el=id=>document.getElementById(id),card=el('card'),deck=el('deck'),prev=el('prev'),next=el('next');
 let index=0,animating=false,drag=null;
 const results=new Map(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function celebrateHearts(){
+ const layer=el('hearts');layer.replaceChildren();
+ if(reduced)return;
+ for(let i=0;i<24;i++){
+ const piece=document.createElement('span');piece.textContent=i%3===0?'♡':'♥';
+ piece.style.left=(i*4.2)+'%';piece.style.animationDelay=(i%6)*.13+'s';piece.style.color=['#dc709d','#edb6cd','#b9618c'][i%3];
+ layer.append(piece);
+ }
+ setTimeout(()=>layer.replaceChildren(),3800);
+}
 function render(){
 const end=index===cards.length,n=results.size,m=[...results.values()].filter(Boolean).length;
 el('count').textContent=String(Math.min(index+1,20)).padStart(2,'0')+' / 20';
@@ -47,9 +227,9 @@ el('score').textContent='♥ '+m+'번 일치';
 el('play').hidden=el('votes').hidden=end;el('summary').hidden=!end;
 prev.disabled=index===0;next.disabled=end;next.textContent=end?'완료':index===19?'결과 보기 ›':'다음 ›';
 el('guide').textContent=end?'둘이 가장 고민했던 질문은 뭐였어?':'하나, 둘, 셋! 동시에 A 또는 B를 말해봐.';
-if(end){const points=m*5;
+if(end){celebrateHearts();const points=m*5;
 el('total').textContent='커플지수 '+points+'점';
-el('detail').textContent='20문항 중 '+m+'번 취향 일치';
+
 el('verdict').textContent=points>=90?'환상의 커플!! 🩷':points>=70?'이 정도면 잘 통하는 커플!! 💕':points>=50?'나름 잘 통하는 커플…?! 💗':points>=30?'서로 알아가는 재미가 있는 커플! 🌷':'취향은 달라도 함께라서 좋은 커플! 🩷';return}
 ['question','a','b'].forEach((id,i)=>el(id).textContent=cards[index][i]);
 el('yes').setAttribute('aria-pressed',results.get(index)===true);
